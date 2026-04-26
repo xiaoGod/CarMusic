@@ -1,10 +1,12 @@
 package com.xiao.cardmusic.player
 
 import android.util.Log
+import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionParameters
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
@@ -25,6 +27,7 @@ class CardMusicMediaService : MediaLibraryService() {
     private lateinit var player: ExoPlayer
     private var session: MediaLibrarySession? = null
 
+    @OptIn(UnstableApi::class)
     override fun onCreate() {
         super.onCreate()
         songs = SongRepository.loadSongs(this)
@@ -53,6 +56,23 @@ class CardMusicMediaService : MediaLibraryService() {
             )
         }
         session = MediaLibrarySession.Builder(this, player, LibraryCallback()).build()
+        // ====== 【核心修复：给播放器装载初始数据】 ======
+        if (songs.isNotEmpty()) {
+            // 1. 将你的本地歌曲列表转化为包含完整 Metadata（含封面 ByteArray）的 MediaItem
+            val initialMediaItems = songs.map { song ->
+                CardMusicMediaCatalog.songItem(this@CardMusicMediaService, song)
+            }
+
+            // 2. 将列表塞给底层播放器
+            player.setMediaItems(initialMediaItems)
+
+            // 3. 极其关键的一步：让播放器开始解析媒体并进入准备状态！
+            // 这一步会触发系统的 onMediaMetadataChanged 回调，车机卡片就会瞬间拿到封面并亮起！
+            player.prepare()
+
+            // 可选：如果你希望打开模拟器直接出声测试，可以解除下面这行的注释
+            // player.play()
+        }
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? {
@@ -121,6 +141,7 @@ class CardMusicMediaService : MediaLibraryService() {
         }
     }
 
+    @OptIn(UnstableApi::class)
     private fun createRenderersFactory(): DefaultRenderersFactory {
         return DefaultRenderersFactory(this)
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF)
@@ -129,6 +150,7 @@ class CardMusicMediaService : MediaLibraryService() {
             .setEnableAudioOutputPlaybackParameters(false)
     }
 
+    @OptIn(UnstableApi::class)
     private fun createMediaSourceFactory(): DefaultMediaSourceFactory {
         val extractorsFactory = DefaultExtractorsFactory()
             .setMp3ExtractorFlags(Mp3Extractor.FLAG_ENABLE_INDEX_SEEKING)

@@ -96,7 +96,9 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         configureWindow()
-        songs = SongRepository.loadSongs(this)
+        songs = SongRepository.loadSongs(this@MainActivity)
+
+
         state = PlayerUiState(
             currentSongId = songs.first().id,
             isPlaying = false,
@@ -367,7 +369,7 @@ class MainActivity : AppCompatActivity() {
     private fun playSong(song: Song, showPlayer: Boolean) {
         lastTrackSwitchAt = android.os.SystemClock.elapsedRealtime()
         val songIndex = songs.indexOfFirst { it.id == song.id }.coerceAtLeast(0)
-        AudioUtil.getCoverFromAssets(this,song.assetPath)?.let {
+        AudioUtil.getCoverFromAssetsWithCache(this,song.assetPath)?.let {
             playerAlbum.setImageBitmap(it)
             miniAlbum.setImageBitmap(it)
         }

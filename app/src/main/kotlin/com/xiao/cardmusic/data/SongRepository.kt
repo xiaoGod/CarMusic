@@ -2,6 +2,7 @@ package com.xiao.cardmusic.data
 
 import android.content.Context
 import android.media.MediaMetadataRetriever
+import com.xiao.cardmusic.AudioUtil
 import com.xiao.cardmusic.model.Song
 
 object SongRepository {

@@ -76,7 +76,7 @@ class SongAdapter(
             titleView.text = song.title
             artistView.text = song.artist
             durationView.text = song.durationText()
-            AudioUtil.getCoverFromAssets(this.titleView.context,song.assetPath)?.let {
+            AudioUtil.getCoverFromAssetsWithCache(this.titleView.context,song.assetPath)?.let {
                 albumView.setImageBitmap(it)
             }
             bindSelection(isCurrent)
