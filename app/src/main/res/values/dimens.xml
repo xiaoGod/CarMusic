@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_margin">48dp</dimen>
+    <dimen name="main_gap">24dp</dimen>
+    <dimen name="card_radius">24dp</dimen>
+    <dimen name="list_radius">16dp</dimen>
+    <dimen name="nav_width">300dp</dimen>
+    <dimen name="nav_item_height">88dp</dimen>
+    <dimen name="song_list_width">860dp</dimen>
+    <dimen name="mini_player_height">128dp</dimen>
+    <dimen name="album_small">64dp</dimen>
+    <dimen name="album_mini">80dp</dimen>
+    <dimen name="album_large">560dp</dimen>
+    <dimen name="touch_min">64dp</dimen>
+    <dimen name="touch_primary">88dp</dimen>
+    <dimen name="touch_play_large">128dp</dimen>
+</resources>

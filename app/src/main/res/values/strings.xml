@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">CardMusic</string>
+    <string name="nav_all_songs">全部歌曲</string>
+    <string name="nav_favorites">我的收藏</string>
+    <string name="album_cover">专辑封面</string>
+    <string name="action_previous">上一首</string>
+    <string name="action_next">下一首</string>
+    <string name="action_play_pause">播放或暂停</string>
+    <string name="action_collapse">收起播放页</string>
+    <string name="action_favorite">收藏</string>
+    <string name="action_lyrics">歌词</string>
+    <string name="lyrics_empty">暂无歌词</string>
+</resources>
