@@ -7,28 +7,32 @@ import com.xiao.cardmusic.model.Song
 
 object SongRepository {
     fun loadSongs(context: Context): MutableList<Song> {
-        val assetManager = context.assets
-        val lyricNames = assetManager.list("lyrics").orEmpty().toSet()
-        return assetManager.list("")
-            .orEmpty()
-            .filter { it.endsWith(".mp3", ignoreCase = true) }
-            .sorted()
-            .mapIndexed { index, fileName ->
-                val displayName = fileName.removeSuffix(".mp3")
-                val lyricFileName = "$displayName.lrc"
-                val lyricPath = if (lyricNames.contains(lyricFileName)) "lyrics/$lyricFileName" else null
-                val parsed = parseDisplayName(displayName)
-                Song(
-                    id = index.toLong() + 1L,
-                    displayName = displayName,
-                    title = parsed.title,
-                    artist = parsed.artist,
-                    durationMs = readDurationMs(context, fileName),
-                    assetPath = fileName,
-                    lyricAssetPath = lyricPath,
-                )
-            }
-            .toMutableList()
+        return runCatching {
+            val assetManager = context.assets
+            val lyricNames = assetManager.list("lyrics").orEmpty().toSet()
+            assetManager.list("")
+                .orEmpty()
+                .filter { it.endsWith(".mp3", ignoreCase = true) }
+                .sorted()
+                .mapIndexedNotNull { index, fileName ->
+                    runCatching {
+                        val displayName = fileName.removeSuffix(".mp3")
+                        val lyricFileName = "$displayName.lrc"
+                        val lyricPath = if (lyricNames.contains(lyricFileName)) "lyrics/$lyricFileName" else null
+                        val parsed = parseDisplayName(displayName)
+                        Song(
+                            id = index.toLong() + 1L,
+                            displayName = displayName,
+                            title = parsed.title,
+                            artist = parsed.artist,
+                            durationMs = readDurationMs(context, fileName),
+                            assetPath = fileName,
+                            lyricAssetPath = lyricPath,
+                        )
+                    }.getOrNull()
+                }
+                .toMutableList()
+        }.getOrDefault(mutableListOf())
     }
 
     private fun parseDisplayName(displayName: String): ParsedSongName {
@@ -47,7 +51,7 @@ object SongRepository {
                 retriever.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                 retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toIntOrNull() ?: 0
             }
-        } catch (_: RuntimeException) {
+        } catch (_: Exception) {
             0
         } finally {
             retriever.release()

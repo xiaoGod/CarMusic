@@ -9,5 +9,16 @@
     <string name="action_collapse">收起播放页</string>
     <string name="action_favorite">收藏</string>
     <string name="action_lyrics">歌词</string>
+    <string name="action_search">搜索</string>
+    <string name="action_clear_search">清空搜索</string>
+    <string name="action_expand">展开播放页</string>
+    <string name="search_hint_anything">Anything</string>
+    <string name="category_streaming">流媒体</string>
+    <string name="section_favorites">收藏</string>
+    <string name="empty_favorites">暂无收藏</string>
+    <string name="empty_search_results">没有匹配的歌曲</string>
+    <string name="loading_music">正在加载音乐</string>
+    <string name="empty_music_library">暂无本地音乐</string>
+    <string name="music_load_error">音乐加载失败</string>
     <string name="lyrics_empty">暂无歌词</string>
 </resources>

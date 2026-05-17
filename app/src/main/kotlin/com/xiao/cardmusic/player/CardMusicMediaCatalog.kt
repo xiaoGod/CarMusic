@@ -1,16 +1,13 @@
 package com.xiao.cardmusic.player
 
 import android.content.Context
-import android.graphics.Bitmap
 import android.net.Uri
-import android.util.Log
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.MimeTypes
 import com.xiao.cardmusic.AudioUtil
 import com.xiao.cardmusic.R
 import com.xiao.cardmusic.model.Song
-import java.io.File
 
 object CardMusicMediaCatalog {
     const val ROOT_ID = "cardmusic_root"
@@ -28,28 +25,29 @@ object CardMusicMediaCatalog {
             .build()
     }
 
-    fun songItem(context: Context, song: Song): MediaItem {
-        var builder = MediaMetadata.Builder()
+    fun songItem(context: Context, song: Song, includeArtwork: Boolean = false): MediaItem {
+        val metadataBuilder = MediaMetadata.Builder()
             .setTitle(song.title)
             .setArtist(song.artist)
             .setAlbumTitle(context.getString(R.string.app_name))
-            .setArtworkUri(AudioUtil.getCoverUriFromAssetsWithCache(context, song.assetPath))
             .setDurationMs(song.durationMs.toLong())
             .setIsBrowsable(false)
             .setIsPlayable(true)
-            .build()
+        if (includeArtwork) {
+            metadataBuilder.setArtworkUri(AudioUtil.getCoverUriFromAssetsWithCache(context, song.assetPath))
+        }
         return MediaItem.Builder()
             .setMediaId(song.id.toString())
             .setUri(assetUri(song.assetPath))
             .setMimeType(MimeTypes.AUDIO_MPEG)
             .setMediaMetadata(
-                builder,
+                metadataBuilder.build(),
             )
             .build()
     }
 
-    fun songItems(context: Context, songs: List<Song>): List<MediaItem> {
-        return songs.map { song -> songItem(context, song) }
+    fun songItems(context: Context, songs: List<Song>, includeArtwork: Boolean = false): List<MediaItem> {
+        return songs.map { song -> songItem(context, song, includeArtwork) }
     }
 
     private fun assetUri(assetPath: String): Uri = Uri.parse("asset:///$assetPath")

@@ -12,10 +12,10 @@ class DesignCanvasLayout @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
 ) : FrameLayout(context, attrs, defStyleAttr) {
-    private val designWidthDp = 1280
-    private val designHeightDp = 1606
-    private var designWidth = 1280
-    private var designHeight = 1606
+    private val designWidthDp = 1920
+    private val designHeightDp = 1200
+    private var designWidth = 1920
+    private var designHeight = 1200
     private var scale = 1f
     private var offsetX = 0f
     private var offsetY = 0f
@@ -31,9 +31,9 @@ class DesignCanvasLayout @JvmOverloads constructor(
         val density = resources.displayMetrics.density
         designWidth = (designWidthDp * density).toInt()
         designHeight = (designHeightDp * density).toInt()
-        scale = minOf(measuredWidth / designWidth.toFloat(), measuredHeight / designHeight.toFloat())
+        scale = measuredWidth / designWidth.toFloat()
         offsetX = (measuredWidth - designWidth * scale) / 2f
-        offsetY = (measuredHeight - designHeight * scale) / 2f
+        offsetY = 0f
 
         val childWidthSpec = MeasureSpec.makeMeasureSpec(designWidth, MeasureSpec.EXACTLY)
         val childHeightSpec = MeasureSpec.makeMeasureSpec(designHeight, MeasureSpec.EXACTLY)

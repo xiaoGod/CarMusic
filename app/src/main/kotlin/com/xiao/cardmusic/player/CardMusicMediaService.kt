@@ -1,7 +1,15 @@
 package com.xiao.cardmusic.player
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioManager
 import android.util.Log
 import androidx.annotation.OptIn
+import androidx.core.content.ContextCompat
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -19,24 +27,67 @@ import androidx.media3.session.MediaSession
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.SettableFuture
 import com.xiao.cardmusic.data.SongRepository
 import com.xiao.cardmusic.model.Song
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.concurrent.CancellationException
 
 class CardMusicMediaService : MediaLibraryService() {
-    private lateinit var songs: List<Song>
+    private var songs: List<Song> = emptyList()
     private lateinit var player: ExoPlayer
+    private lateinit var songsDeferred: Deferred<List<Song>>
     private var session: MediaLibrarySession? = null
+
+    private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private val noisyReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY && ::player.isInitialized) {
+                player.pause()
+            }
+        }
+    }
 
     @OptIn(UnstableApi::class)
     override fun onCreate() {
         super.onCreate()
-        songs = SongRepository.loadSongs(this)
+        initializePlayer()
+        registerNoisyReceiver()
+        songsDeferred = loadSongsAsync()
+
+        serviceScope.launch {
+            val loadedSongs = songsDeferred.await()
+            songs = loadedSongs
+            if (loadedSongs.isNotEmpty() && player.mediaItemCount == 0) {
+                player.setMediaItems(CardMusicMediaCatalog.songItems(this@CardMusicMediaService, loadedSongs))
+                player.prepare()
+                Log.d(TAG, "Loaded ${loadedSongs.size} songs for media session")
+            }
+        }
+    }
+
+    @OptIn(UnstableApi::class)
+    private fun initializePlayer() {
         player = ExoPlayer.Builder(
             this,
             createRenderersFactory(),
             createMediaSourceFactory(),
         ).build().apply {
             repeatMode = Player.REPEAT_MODE_ALL
+            setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(C.USAGE_MEDIA)
+                    .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+                    .build(),
+                true,
+            )
             trackSelectionParameters = trackSelectionParameters
                 .buildUpon()
                 .setAudioOffloadPreferences(
@@ -51,28 +102,18 @@ class CardMusicMediaService : MediaLibraryService() {
                 object : Player.Listener {
                     override fun onPlayerError(error: PlaybackException) {
                         Log.w(TAG, "Playback error code=${error.errorCodeName}", error)
+                        if (mediaItemCount > 1) {
+                            seekToNextMediaItem()
+                            prepare()
+                            play()
+                        } else {
+                            pause()
+                        }
                     }
                 },
             )
         }
         session = MediaLibrarySession.Builder(this, player, LibraryCallback()).build()
-        // ====== 【核心修复：给播放器装载初始数据】 ======
-        if (songs.isNotEmpty()) {
-            // 1. 将你的本地歌曲列表转化为包含完整 Metadata（含封面 ByteArray）的 MediaItem
-            val initialMediaItems = songs.map { song ->
-                CardMusicMediaCatalog.songItem(this@CardMusicMediaService, song)
-            }
-
-            // 2. 将列表塞给底层播放器
-            player.setMediaItems(initialMediaItems)
-
-            // 3. 极其关键的一步：让播放器开始解析媒体并进入准备状态！
-            // 这一步会触发系统的 onMediaMetadataChanged 回调，车机卡片就会瞬间拿到封面并亮起！
-            player.prepare()
-
-            // 可选：如果你希望打开模拟器直接出声测试，可以解除下面这行的注释
-            // player.play()
-        }
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? {
@@ -80,12 +121,58 @@ class CardMusicMediaService : MediaLibraryService() {
     }
 
     override fun onDestroy() {
-        session?.run {
-            player.release()
-            release()
-        }
+        serviceScope.cancel()
+        runCatching { unregisterReceiver(noisyReceiver) }
+        session?.release()
         session = null
+        if (::player.isInitialized) {
+            player.release()
+        }
         super.onDestroy()
+    }
+
+    private fun loadSongsAsync(): Deferred<List<Song>> {
+        return serviceScope.async {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    SongRepository.loadSongs(this@CardMusicMediaService)
+                }
+            }.onFailure { error ->
+                Log.e(TAG, "Failed to load songs", error)
+            }.getOrDefault(emptyList())
+        }
+    }
+
+    private fun <T> withLoadedSongs(block: (List<Song>) -> T): ListenableFuture<T> {
+        val future = SettableFuture.create<T>()
+        val job = serviceScope.launch {
+            runCatching {
+                block(songsDeferred.await())
+            }.onSuccess { result ->
+                if (!future.isCancelled) {
+                    future.set(result)
+                }
+            }.onFailure { error ->
+                if (!future.isCancelled) {
+                    future.setException(error)
+                }
+            }
+        }
+        job.invokeOnCompletion { cause ->
+            if (cause is CancellationException && !future.isDone) {
+                future.setException(cause)
+            }
+        }
+        return future
+    }
+
+    private fun registerNoisyReceiver() {
+        ContextCompat.registerReceiver(
+            this,
+            noisyReceiver,
+            IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
     }
 
     private inner class LibraryCallback : MediaLibrarySession.Callback {
@@ -107,11 +194,26 @@ class CardMusicMediaService : MediaLibraryService() {
             pageSize: Int,
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
-            if (parentId != CardMusicMediaCatalog.ROOT_ID) {
-                return Futures.immediateFuture(LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE))
+            return withLoadedSongs { loadedSongs ->
+                if (parentId != CardMusicMediaCatalog.ROOT_ID) {
+                    LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE)
+                } else {
+                    val pagedSongs = if (page < 0 || pageSize <= 0) {
+                        loadedSongs
+                    } else {
+                        val fromIndex = page * pageSize
+                        if (fromIndex >= loadedSongs.size) {
+                            emptyList()
+                        } else {
+                            loadedSongs.subList(fromIndex, (fromIndex + pageSize).coerceAtMost(loadedSongs.size))
+                        }
+                    }
+                    val items = ImmutableList.copyOf(
+                        CardMusicMediaCatalog.songItems(this@CardMusicMediaService, pagedSongs),
+                    )
+                    LibraryResult.ofItemList(items, params)
+                }
             }
-            val items = ImmutableList.copyOf(CardMusicMediaCatalog.songItems(this@CardMusicMediaService, songs))
-            return Futures.immediateFuture(LibraryResult.ofItemList(items, params))
         }
 
         override fun onGetItem(
@@ -119,11 +221,14 @@ class CardMusicMediaService : MediaLibraryService() {
             browser: MediaSession.ControllerInfo,
             mediaId: String,
         ): ListenableFuture<LibraryResult<MediaItem>> {
-            val song = songs.firstOrNull { it.id.toString() == mediaId }
-                ?: return Futures.immediateFuture(LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE))
-            return Futures.immediateFuture(
-                LibraryResult.ofItem(CardMusicMediaCatalog.songItem(this@CardMusicMediaService, song), null),
-            )
+            return withLoadedSongs { loadedSongs ->
+                val song = loadedSongs.firstOrNull { it.id.toString() == mediaId }
+                if (song == null) {
+                    LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE)
+                } else {
+                    LibraryResult.ofItem(CardMusicMediaCatalog.songItem(this@CardMusicMediaService, song), null)
+                }
+            }
         }
 
         override fun onAddMediaItems(
@@ -131,13 +236,14 @@ class CardMusicMediaService : MediaLibraryService() {
             controller: MediaSession.ControllerInfo,
             mediaItems: MutableList<MediaItem>,
         ): ListenableFuture<MutableList<MediaItem>> {
-            val resolved = mediaItems.mapNotNull { requested ->
-                val mediaId = requested.mediaId
-                songs.firstOrNull { song -> song.id.toString() == mediaId }?.let { song ->
-                    CardMusicMediaCatalog.songItem(this@CardMusicMediaService, song)
-                } ?: requested.takeIf { it.localConfiguration != null }
-            }.toMutableList()
-            return Futures.immediateFuture(resolved)
+            return withLoadedSongs { loadedSongs ->
+                mediaItems.mapNotNull { requested ->
+                    val mediaId = requested.mediaId
+                    loadedSongs.firstOrNull { song -> song.id.toString() == mediaId }?.let { song ->
+                        CardMusicMediaCatalog.songItem(this@CardMusicMediaService, song)
+                    } ?: requested.takeIf { it.localConfiguration != null }
+                }.toMutableList()
+            }
         }
     }
 

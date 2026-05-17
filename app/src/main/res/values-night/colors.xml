@@ -1,19 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="app_background">#121212</color>
-    <color name="app_surface">#1A1D21</color>
-    <color name="app_nav_background">#101820</color>
-    <color name="app_mini_background">#1C2026</color>
-    <color name="app_list_item">#1A1D21</color>
-    <color name="app_selected_background">#243B63</color>
-    <color name="app_primary">#5A8BFF</color>
-    <color name="app_primary_pressed">#426FE0</color>
-    <color name="app_text_primary">#FFFFFF</color>
-    <color name="app_text_secondary">#A0A7B0</color>
-    <color name="app_text_tertiary">#737B85</color>
-    <color name="app_divider">#2A2F36</color>
-    <color name="app_weak_divider">#20242A</color>
+    <color name="app_background">#070F17</color>
+    <color name="app_surface">#0B121A</color>
+    <color name="app_nav_background">#080F17</color>
+    <color name="app_mini_background">#101821</color>
+    <color name="app_list_item">#101821</color>
+    <color name="app_selected_background">#1B3147</color>
+    <color name="app_primary">#8CBFFF</color>
+    <color name="app_primary_pressed">#6BA7F0</color>
+    <color name="app_text_primary">#F4F7FA</color>
+    <color name="app_text_secondary">#A7B0BC</color>
+    <color name="app_text_tertiary">#87919E</color>
+    <color name="app_divider">#24313D</color>
+    <color name="app_weak_divider">#17232E</color>
     <color name="app_heart">#FF5A4F</color>
+    <color name="app_search_highlight">#8CBFFF</color>
     <color name="app_scrim">#B3000000</color>
     <color name="app_glass">#26FFFFFF</color>
+
+    <color name="tesla_top_bar_bg">#E6111924</color>
+    <color name="tesla_top_bar_stroke">#26FFFFFF</color>
+    <color name="tesla_search_stroke">#45FFFFFF</color>
+    <color name="tesla_album_placeholder">#FF202832</color>
+    <color name="tesla_current_ring">#FF8CBFFF</color>
+    <color name="tesla_now_badge">#CC2E6FB8</color>
+    <color name="tesla_progress_track">#334C5660</color>
+    <color name="tesla_progress_fill">#FF8CBFFF</color>
+    <color name="tesla_tab_indicator">#FF8CBFFF</color>
+    <color name="tesla_section_divider">#22FFFFFF</color>
 </resources>

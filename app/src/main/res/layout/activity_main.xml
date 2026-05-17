@@ -11,407 +11,509 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-    <FrameLayout
-        android:id="@+id/libraryPage"
-        android:layout_width="1280dp"
-        android:layout_height="1606dp"
-        android:padding="48dp">
+        <FrameLayout
+            android:id="@+id/libraryPage"
+            android:layout_width="1920dp"
+            android:layout_height="1200dp"
+            android:background="@color/app_background">
 
-        <LinearLayout
-            android:layout_width="300dp"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_nav"
-            android:orientation="vertical"
-            android:paddingHorizontal="24dp"
-            android:paddingTop="96dp">
-
-            <LinearLayout
-                android:id="@+id/allSongsTab"
-                android:layout_width="252dp"
-                android:layout_height="88dp"
-                android:background="@drawable/bg_selected"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="24dp">
+            <FrameLayout
+                android:id="@+id/topPlayer"
+                android:layout_width="1872dp"
+                android:layout_height="164dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_tesla_top_bar"
+                android:elevation="10dp">
 
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:contentDescription="@string/nav_all_songs"
-                    android:src="@drawable/ic_music" />
+                    android:id="@+id/topAlbum"
+                    android:layout_width="118dp"
+                    android:layout_height="118dp"
+                    android:layout_marginStart="38dp"
+                    android:layout_marginTop="23dp"
+                    android:background="@drawable/bg_tesla_album"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/album_cover"
+                    android:scaleType="centerCrop" />
 
-                <TextView
-                    android:id="@+id/allSongsLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:text="@string/nav_all_songs"
-                    android:textColor="@color/app_primary"
-                    android:textSize="28sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/favoriteTab"
-                android:layout_width="252dp"
-                android:layout_height="88dp"
-                android:layout_marginTop="16dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="24dp">
-
-                <ImageView
-                    android:id="@+id/favoriteTabIcon"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:contentDescription="@string/nav_favorites"
+                <ImageButton
+                    android:id="@+id/topFavoriteButton"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_marginStart="172dp"
+                    android:layout_marginTop="46dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/action_favorite"
+                    android:padding="22dp"
                     android:src="@drawable/ic_heart"
-                    app:tint="@color/app_text_primary" />
-
-                <TextView
-                    android:id="@+id/favoriteTabLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:text="@string/nav_favorites"
-                    android:textColor="@color/app_text_primary"
-                    android:textSize="28sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="860dp"
-            android:layout_height="1334dp"
-            android:layout_marginStart="324dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/libraryTitle"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:gravity="bottom"
-                android:text="@string/nav_all_songs"
-                android:textColor="@color/app_text_primary"
-                android:textSize="36sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/songCount"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:gravity="top"
-                android:textColor="@color/app_text_secondary"
-                android:textSize="24sp" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/songRecyclerView"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:clipToPadding="false"
-                android:overScrollMode="never" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/miniPlayer"
-            android:layout_width="match_parent"
-            android:layout_height="128dp"
-            android:layout_gravity="bottom"
-            android:background="@drawable/bg_mini_player"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="24dp">
-
-            <LinearLayout
-                android:id="@+id/miniInfoArea"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:id="@+id/miniAlbum"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:background="@drawable/bg_album"
-                    android:contentDescription="@string/album_cover" />
+                    app:tint="@color/app_text_tertiary" />
 
                 <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_weight="1"
+                    android:id="@+id/topInfoArea"
+                    android:layout_width="430dp"
+                    android:layout_height="112dp"
+                    android:layout_marginStart="252dp"
+                    android:layout_marginTop="27dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/miniTitle"
+                        android:id="@+id/topTitle"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="46dp"
                         android:ellipsize="end"
+                        android:gravity="center_vertical"
                         android:maxLines="1"
                         android:textColor="@color/app_text_primary"
-                        android:textSize="30sp"
-                        android:textStyle="bold" />
+                        android:textSize="31sp" />
 
                     <TextView
-                        android:id="@+id/miniArtist"
+                        android:id="@+id/topArtist"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_height="34dp"
                         android:ellipsize="end"
+                        android:gravity="center_vertical"
                         android:maxLines="1"
-                        android:textColor="@color/app_text_secondary"
-                        android:textSize="24sp" />
+                        android:textColor="@color/app_text_primary"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:id="@+id/topSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:ellipsize="end"
+                        android:gravity="center_vertical"
+                        android:maxLines="1"
+                        android:textColor="@color/app_text_primary"
+                        android:textSize="21sp" />
                 </LinearLayout>
-            </LinearLayout>
+
+                <TextView
+                    android:id="@+id/topRemainingTime"
+                    android:layout_width="88dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="1464dp"
+                    android:layout_marginTop="66dp"
+                    android:gravity="end|center_vertical"
+                    android:textColor="@color/app_text_secondary"
+                    android:textSize="22sp" />
+
+                <FrameLayout
+                    android:id="@+id/topProgressTrack"
+                    android:layout_width="285dp"
+                    android:layout_height="4dp"
+                    android:layout_marginStart="1206dp"
+                    android:layout_marginTop="81dp"
+                    android:background="@drawable/bg_tesla_progress_track">
+
+                    <View
+                        android:id="@+id/topProgressFill"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_tesla_progress_fill" />
+                </FrameLayout>
+
+                <ImageButton
+                    android:id="@+id/topPrevButton"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_marginStart="718dp"
+                    android:layout_marginTop="46dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/action_previous"
+                    android:padding="18dp"
+                    android:src="@drawable/ic_prev"
+                    app:tint="@color/app_text_primary" />
+
+                <ImageButton
+                    android:id="@+id/topPlayButton"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:layout_marginStart="874dp"
+                    android:layout_marginTop="40dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/action_play_pause"
+                    android:padding="18dp"
+                    android:src="@drawable/ic_pause"
+                    app:tint="@color/app_text_primary" />
+
+                <ImageButton
+                    android:id="@+id/topNextButton"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_marginStart="1022dp"
+                    android:layout_marginTop="46dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/action_next"
+                    android:padding="18dp"
+                    android:src="@drawable/ic_next"
+                    app:tint="@color/app_text_primary" />
+
+                <ImageButton
+                    android:id="@+id/topExpandButton"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_marginStart="1740dp"
+                    android:layout_marginTop="46dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/action_expand"
+                    android:padding="18dp"
+                    android:rotation="180"
+                    android:src="@drawable/ic_collapse"
+                    app:tint="@color/app_text_primary" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/categoryBar"
+                android:layout_width="match_parent"
+                android:layout_height="111dp"
+                android:layout_marginTop="196dp"
+                android:background="@color/app_surface">
+
+                <LinearLayout
+                    android:id="@+id/searchField"
+                    android:layout_width="370dp"
+                    android:layout_height="89dp"
+                    android:layout_marginStart="75dp"
+                    android:layout_marginTop="11dp"
+                    android:background="@drawable/bg_tesla_search_field"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="22dp">
+
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/action_search"
+                        android:src="@drawable/ic_search"
+                        app:tint="@color/app_text_primary" />
+
+                    <EditText
+                        android:id="@+id/searchInput"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="30dp"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:gravity="center_vertical"
+                        android:hint="@string/search_hint_anything"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:textColor="@color/app_text_primary"
+                        android:textColorHint="@color/app_text_secondary"
+                        android:textSize="30sp" />
+
+                    <ImageButton
+                        android:id="@+id/clearSearchButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@android:color/transparent"
+                        android:contentDescription="@string/action_clear_search"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_clear"
+                        android:visibility="gone"
+                        app:tint="@color/app_text_primary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/categoryTabs"
+                    android:layout_width="520dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/streamingTab"
+                        android:layout_width="220dp"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/streamingTabLabel"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="@string/category_streaming"
+                            android:textColor="@color/app_text_primary"
+                            android:textSize="38sp" />
+
+                        <View
+                            android:id="@+id/streamingTabIndicator"
+                            android:layout_width="48dp"
+                            android:layout_height="5dp"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:background="@drawable/bg_tesla_tab_indicator" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/favoritesTab"
+                        android:layout_width="220dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="34dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/favoritesTabLabel"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="@string/section_favorites"
+                            android:textColor="@color/app_text_primary"
+                            android:textSize="38sp" />
+
+                        <View
+                            android:id="@+id/favoritesTabIndicator"
+                            android:layout_width="48dp"
+                            android:layout_height="5dp"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:background="@drawable/bg_tesla_tab_indicator"
+                            android:visibility="gone" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_gravity="bottom"
+                    android:background="@color/tesla_section_divider" />
+            </FrameLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/musicRecyclerView"
+                android:layout_width="1800dp"
+                android:layout_height="855dp"
+                android:layout_marginStart="60dp"
+                android:layout_marginTop="324dp"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingBottom="28dp" />
+
+            <TextView
+                android:id="@+id/emptyStateView"
+                android:layout_width="1800dp"
+                android:layout_height="855dp"
+                android:layout_marginStart="60dp"
+                android:layout_marginTop="324dp"
+                android:gravity="center"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="34sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/playerPage"
+            android:layout_width="1920dp"
+            android:layout_height="1200dp"
+            android:background="@drawable/bg_player_blur"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/app_scrim" />
 
             <ImageButton
-                android:id="@+id/miniPrevButton"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:background="@drawable/bg_surface_card"
-                android:contentDescription="@string/action_previous"
-                android:padding="16dp"
-                android:src="@drawable/ic_prev"
-                app:tint="@color/app_text_primary" />
-
-            <ImageButton
-                android:id="@+id/miniPlayButton"
+                android:id="@+id/collapseButton"
                 android:layout_width="88dp"
                 android:layout_height="88dp"
-                android:layout_marginHorizontal="32dp"
-                android:background="@drawable/bg_button_primary"
-                android:contentDescription="@string/action_play_pause"
-                android:padding="22dp"
-                android:src="@drawable/ic_pause"
+                android:layout_marginStart="48dp"
+                android:layout_marginTop="48dp"
+                android:background="@drawable/bg_button_round"
+                android:contentDescription="@string/action_collapse"
+                android:padding="24dp"
+                android:src="@drawable/ic_collapse"
                 app:tint="@android:color/white" />
 
             <ImageButton
-                android:id="@+id/miniNextButton"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:background="@drawable/bg_surface_card"
-                android:contentDescription="@string/action_next"
-                android:padding="16dp"
-                android:src="@drawable/ic_next"
-                app:tint="@color/app_text_primary" />
-        </LinearLayout>
-    </FrameLayout>
+                android:id="@+id/favoriteButton"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_gravity="end"
+                android:layout_marginTop="48dp"
+                android:layout_marginEnd="48dp"
+                android:background="@drawable/bg_button_round"
+                android:contentDescription="@string/action_favorite"
+                android:padding="24dp"
+                android:src="@drawable/ic_heart"
+                app:tint="@android:color/white" />
 
-    <FrameLayout
-        android:id="@+id/playerPage"
-        android:layout_width="1280dp"
-        android:layout_height="1606dp"
-        android:background="@drawable/bg_player_blur"
-        android:visibility="gone">
+            <ImageButton
+                android:id="@+id/lyricsButton"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_gravity="end"
+                android:layout_marginTop="150dp"
+                android:layout_marginEnd="48dp"
+                android:background="@drawable/bg_button_round"
+                android:contentDescription="@string/action_lyrics"
+                android:padding="24dp"
+                android:src="@drawable/ic_lyrics"
+                app:tint="@android:color/white" />
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/app_scrim" />
+            <ImageView
+                android:id="@+id/playerAlbum"
+                android:layout_width="460dp"
+                android:layout_height="460dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="130dp"
+                android:background="@drawable/bg_album"
+                android:clipToOutline="true"
+                android:contentDescription="@string/album_cover"
+                android:scaleType="centerCrop" />
 
-        <ImageButton
-            android:id="@+id/collapseButton"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:layout_marginStart="48dp"
-            android:layout_marginTop="48dp"
-            android:background="@drawable/bg_button_round"
-            android:contentDescription="@string/action_collapse"
-            android:padding="24dp"
-            android:src="@drawable/ic_collapse"
-            app:tint="@android:color/white" />
+            <LinearLayout
+                android:id="@+id/lyricPanel"
+                android:layout_width="900dp"
+                android:layout_height="320dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="210dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
 
-        <ImageButton
-            android:id="@+id/favoriteButton"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:layout_gravity="end"
-            android:layout_marginTop="48dp"
-            android:layout_marginEnd="48dp"
-            android:background="@drawable/bg_button_round"
-            android:contentDescription="@string/action_favorite"
-            android:padding="24dp"
-            android:src="@drawable/ic_heart"
-            app:tint="@android:color/white" />
+                <TextView
+                    android:id="@+id/lyricPrevious"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:textColor="#88FFFFFF"
+                    android:textSize="30sp" />
 
-        <ImageButton
-            android:id="@+id/lyricsButton"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:layout_gravity="end"
-            android:layout_marginTop="150dp"
-            android:layout_marginEnd="48dp"
-            android:background="@drawable/bg_button_round"
-            android:contentDescription="@string/action_lyrics"
-            android:padding="24dp"
-            android:src="@drawable/ic_lyrics"
-            app:tint="@android:color/white" />
+                <TextView
+                    android:id="@+id/lyricCurrent"
+                    android:layout_width="match_parent"
+                    android:layout_height="104dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:text="@string/lyrics_empty"
+                    android:textColor="@android:color/white"
+                    android:textSize="42sp"
+                    android:textStyle="bold" />
 
-        <ImageView
-            android:id="@+id/playerAlbum"
-            android:layout_width="560dp"
-            android:layout_height="560dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="220dp"
-            android:background="@drawable/bg_album"
-            android:contentDescription="@string/album_cover" />
-
-        <LinearLayout
-            android:id="@+id/lyricPanel"
-            android:layout_width="760dp"
-            android:layout_height="360dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="310dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:visibility="gone">
+                <TextView
+                    android:id="@+id/lyricNext"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:textColor="#88FFFFFF"
+                    android:textSize="30sp" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/lyricPrevious"
-                android:layout_width="match_parent"
+                android:id="@+id/playerTitle"
+                android:layout_width="960dp"
                 android:layout_height="72dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="640dp"
                 android:ellipsize="end"
                 android:gravity="center"
                 android:maxLines="1"
-                android:textColor="#88FFFFFF"
-                android:textSize="30sp" />
-
-            <TextView
-                android:id="@+id/lyricCurrent"
-                android:layout_width="match_parent"
-                android:layout_height="104dp"
-                android:ellipsize="end"
-                android:gravity="center"
-                android:maxLines="2"
-                android:text="@string/lyrics_empty"
                 android:textColor="@android:color/white"
-                android:textSize="42sp"
+                android:textSize="56sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/lyricNext"
-                android:layout_width="match_parent"
-                android:layout_height="72dp"
+                android:id="@+id/playerArtist"
+                android:layout_width="960dp"
+                android:layout_height="48dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="728dp"
                 android:ellipsize="end"
                 android:gravity="center"
                 android:maxLines="1"
-                android:textColor="#88FFFFFF"
-                android:textSize="30sp" />
-        </LinearLayout>
+                android:textColor="#DDFFFFFF"
+                android:textSize="34sp"
+                android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/playerTitle"
-            android:layout_width="960dp"
-            android:layout_height="72dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="836dp"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="1"
-            android:textColor="@android:color/white"
-            android:textSize="56sp"
-            android:textStyle="bold" />
+            <FrameLayout
+                android:id="@+id/progressTrack"
+                android:layout_width="960dp"
+                android:layout_height="10dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="814dp"
+                android:background="@drawable/bg_progress_track"
+                android:clickable="false">
 
-        <TextView
-            android:id="@+id/playerArtist"
-            android:layout_width="960dp"
-            android:layout_height="48dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="924dp"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="1"
-            android:textColor="#DDFFFFFF"
-            android:textSize="34sp"
-            android:textStyle="bold" />
+                <View
+                    android:id="@+id/progressFill"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_progress_fill" />
+            </FrameLayout>
 
-        <FrameLayout
-            android:id="@+id/progressTrack"
-            android:layout_width="960dp"
-            android:layout_height="10dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="1010dp"
-            android:background="@drawable/bg_progress_track"
-            android:clickable="false">
+            <TextView
+                android:id="@+id/currentTime"
+                android:layout_width="180dp"
+                android:layout_height="40dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="840dp"
+                android:translationX="-390dp"
+                android:textColor="@android:color/white"
+                android:textSize="26sp" />
 
-            <View
-                android:id="@+id/progressFill"
-                android:layout_width="306dp"
-                android:layout_height="match_parent"
-                android:background="@drawable/bg_progress_fill" />
-        </FrameLayout>
+            <TextView
+                android:id="@+id/totalTime"
+                android:layout_width="180dp"
+                android:layout_height="40dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="840dp"
+                android:gravity="end"
+                android:translationX="390dp"
+                android:textColor="@android:color/white"
+                android:textSize="26sp" />
 
-        <TextView
-            android:id="@+id/currentTime"
-            android:layout_width="180dp"
-            android:layout_height="40dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="1036dp"
-            android:translationX="-390dp"
-            android:textColor="@android:color/white"
-            android:textSize="26sp" />
-
-        <TextView
-            android:id="@+id/totalTime"
-            android:layout_width="180dp"
-            android:layout_height="40dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="1036dp"
-            android:gravity="end"
-            android:translationX="390dp"
-            android:textColor="@android:color/white"
-            android:textSize="26sp" />
-
-        <LinearLayout
-            android:layout_width="704dp"
-            android:layout_height="128dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="1092dp"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <ImageButton
-                android:id="@+id/playerPrevButton"
-                android:layout_width="104dp"
-                android:layout_height="104dp"
-                android:background="@drawable/bg_button_glass"
-                android:contentDescription="@string/action_previous"
-                android:padding="28dp"
-                android:src="@drawable/ic_prev"
-                app:tint="@android:color/white" />
-
-            <ImageButton
-                android:id="@+id/playerPlayButton"
-                android:layout_width="128dp"
+            <LinearLayout
+                android:layout_width="704dp"
                 android:layout_height="128dp"
-                android:layout_marginHorizontal="96dp"
-                android:background="@drawable/bg_button_primary"
-                android:contentDescription="@string/action_play_pause"
-                android:padding="38dp"
-                android:src="@drawable/ic_pause"
-                app:tint="@android:color/white" />
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="896dp"
+                android:gravity="center"
+                android:orientation="horizontal">
 
-            <ImageButton
-                android:id="@+id/playerNextButton"
-                android:layout_width="104dp"
-                android:layout_height="104dp"
-                android:background="@drawable/bg_button_glass"
-                android:contentDescription="@string/action_next"
-                android:padding="28dp"
-                android:src="@drawable/ic_next"
-                app:tint="@android:color/white" />
-        </LinearLayout>
-    </FrameLayout>
+                <ImageButton
+                    android:id="@+id/playerPrevButton"
+                    android:layout_width="104dp"
+                    android:layout_height="104dp"
+                    android:background="@drawable/bg_button_glass"
+                    android:contentDescription="@string/action_previous"
+                    android:padding="28dp"
+                    android:src="@drawable/ic_prev"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/playerPlayButton"
+                    android:layout_width="128dp"
+                    android:layout_height="128dp"
+                    android:layout_marginHorizontal="96dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:contentDescription="@string/action_play_pause"
+                    android:padding="38dp"
+                    android:src="@drawable/ic_pause"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/playerNextButton"
+                    android:layout_width="104dp"
+                    android:layout_height="104dp"
+                    android:background="@drawable/bg_button_glass"
+                    android:contentDescription="@string/action_next"
+                    android:padding="28dp"
+                    android:src="@drawable/ic_next"
+                    app:tint="@android:color/white" />
+            </LinearLayout>
+        </FrameLayout>
     </com.xiao.cardmusic.ui.DesignCanvasLayout>
 </FrameLayout>
